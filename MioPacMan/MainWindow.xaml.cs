@@ -18,16 +18,21 @@ namespace MioPacMan
     /// </summary>
     public partial class MainWindow : Window
     {
-
-        private int[,] mappa = new int[,]               
-           {
-               { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
-               { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1 },                //0 vuol dire che è libero e pacman piò andare
-               { 1, 0, 1, 1, 0, 1, 1, 0, 0, 1 },                //1 vuol dire che c'è un muro
-               { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
-               { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
-           };
-         private int casellaSize = 40;  //questo indica che ogni casella è 40x40 pixel
+     
+        private int[,] mappa = new int[,]
+        {
+            { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 },
+            { 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1 }, 
+            { 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1 },    //0 vuol dire che è libero e pacman piò andare
+            { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },    //1 vuol dire che c'è un muro
+            { 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1 },
+            { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 },
+            { 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1 },
+            { 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1 },
+            { 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1 },
+            { 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 }
+        };
+        private int casellaSize = 40;  //questo indica che ogni casella è 40x40 pixel
 
         private DispatcherTimer gameTimer = new DispatcherTimer();
         private int dirX = 0;
@@ -38,27 +43,46 @@ namespace MioPacMan
         public MainWindow()
         {
             InitializeComponent();
-           // DisegnaMappa();
+            DisegnaMappa();
 
-            gameTimer.Interval = TimeSpan.FromMilliseconds(20);
+            gameTimer.Interval = TimeSpan.FromMilliseconds(16);
             gameTimer.Tick += GameLoop;
             gameTimer.Start();
 
         }
 
-        public void GameLoop(object sender, EventArgs e)
+        // |-------------VA BENE, MA SI PU0' MIGLIORARE---------------|
+        public void GameLoop(object? sender, EventArgs e)
         {
 
             double x = Canvas.GetLeft(pacMan);
-            double y = Canvas.GetTop(pacMan);
+             double y = Canvas.GetTop(pacMan);
 
-            x += dirX;
-            y += dirY;
+             x += dirX;
+             y += dirY;
 
-            Canvas.SetLeft(pacMan, x);
-            Canvas.SetTop(pacMan, y);
+             double futuraX = x;
+             double futuraY = y;
+
+
+            if (dirX > 0)
+                futuraX += pacMan.Width;
+            if (dirY > 0)
+                futuraY += pacMan.Height;
+
+            if (collisioniMuri(futuraX, futuraY) == true){
+                Canvas.SetLeft(pacMan, x);
+                Canvas.SetTop(pacMan, y);
+            }
+            else
+            {
+
+            }
+
+
 
         }
+
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -109,7 +133,7 @@ namespace MioPacMan
                         muro.Height = casellaSize;           // sto impostando l'altezza del muro, combinate farebbe un muro 40x40, come una casella
                         muro.Fill = Brushes.Blue;           // colore del muro
 
-                        Canvas.SetLeft(muro, c * casellaSize);
+                        Canvas.SetLeft(muro,4+ c * casellaSize);
                         Canvas.SetTop(muro, r * casellaSize);
 
                         gameCanvas.Children.Add(muro);
@@ -117,6 +141,25 @@ namespace MioPacMan
                 }
             }
         }
+
+
+        private bool collisioniMuri(double futuraX, double futuraY)
+        {
+            int colonna = (int)(futuraX / casellaSize);
+            int riga = (int)(futuraY / casellaSize);
+
+            if (mappa[riga, colonna] == 0)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+
+            
+        }
+
 
     }
 }

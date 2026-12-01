@@ -7,9 +7,8 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800" KeyDown="Window_KeyDown" Background="Black">
     <Grid x:Name="gridMappa" Background="Black" RenderTransformOrigin="0.541,0.531">
-        <Canvas x:Name="gameCanvas" Margin="-11,0,0,0">
-            <Ellipse x:Name="pacMan" HorizontalAlignment="Left" Height="40px" Stroke="Black" VerticalAlignment="Top" Width="40px
-         " Fill="#FFFFF500" RenderTransformOrigin="-0.918,-8.922" Canvas.Left="380" Canvas.Top="197"/>
+        <Canvas x:Name="gameCanvas">
+            <Ellipse x:Name="pacMan" HorizontalAlignment="Center" Height="40px" Stroke="#FFFFF500" VerticalAlignment="Top" Width="40px" Fill="#FFFFF500"  Canvas.Left="147" Canvas.Top="41"/>
         </Canvas>
 
     </Grid>
