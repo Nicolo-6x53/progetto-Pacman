@@ -92,14 +92,14 @@ namespace MioPacMan
 
             if (e.Key == Key.Left)
             {
-                dirX = -10; // Si muove a sinistra di 10 pixel a ogni tic
+                dirX = -4; // Si muove a sinistra di 10 pixel a ogni tic
                 dirY = 0;   // Si ferma in verticale
             }
 
             if (e.Key == Key.Right)
             {
 
-                dirX = +10; // Si muove a sinistra di 10 pixel a ogni tic
+                dirX = +4; // Si muove a sinistra di 10 pixel a ogni tic
                 dirY = 0;   // Si ferma in verticale
 
             }
@@ -107,14 +107,14 @@ namespace MioPacMan
 
             if (e.Key == Key.Up)
             {
-                dirY = -10; // Si muove a sinistra di 10 pixel a ogni tic
+                dirY = -4; // Si muove a sinistra di 10 pixel a ogni tic
                 dirX = 0;
             }
 
             if (e.Key == Key.Down)
             {
 
-                dirY = +10; // Si muove a sinistra di 10 pixel a ogni tic
+                dirY = +4; // Si muove a sinistra di 10 pixel a ogni tic
                 dirX = 0;
 
             }
@@ -145,8 +145,17 @@ namespace MioPacMan
 
         private bool collisioniMuri(double futuraX, double futuraY)
         {
-            int colonna = (int)(futuraX / casellaSize);
-            int riga = (int)(futuraY / casellaSize);
+            double bordoSinistro = futuraX; 
+            double bordoDestro = futuraX + pacMan.ActualWidth - 1;      //Il - 1 lo metto perché se un oggetto occupa 40 pixel partendo da 0, arriva fino al pixel 39; il pixel 40 è già l'inizio della casella successiva
+            double bordoAlto = futuraY;
+            double bordoBasso = futuraY + pacMan.ActualHeight - 1;
+
+
+
+            int colonnaSinistra = (int)(bordoSinistro / casellaSize);
+            //
+            int rigaSu = (int)(bordoAlto / casellaSize);
+            //
 
             if (mappa[riga, colonna] == 0)
             {

@@ -8,8 +8,13 @@
         Title="MainWindow" Height="450" Width="800" KeyDown="Window_KeyDown" Background="Black">
     <Grid x:Name="gridMappa" Background="Black" RenderTransformOrigin="0.541,0.531">
         <Canvas x:Name="gameCanvas">
-            <Ellipse x:Name="pacMan" HorizontalAlignment="Center" Height="40px" Stroke="#FFFFF500" VerticalAlignment="Top" Width="40px" Fill="#FFFFF500"  Canvas.Left="147" Canvas.Top="41"/>
+            
+            <Ellipse x:Name="pacMan" HorizontalAlignment="Center" Height="32" Stroke="#FFFFF500" VerticalAlignment="Top" Width="32" Fill="#FFFFF500"  Canvas.Left="147" Canvas.Top="41"/>
+            <!--
+            <Rectangle Height="40" Canvas.Left="94" Stroke="Yellow" Canvas.Top="53" Width="40"/>
+            -->
         </Canvas>
+
 
     </Grid>
 </Window>
